@@ -1,0 +1,376 @@
+<dashboard version="2" theme="dark">
+    <label>Guide</label>
+    <description>How the check works, and what it cannot see.</description>
+    <definition><![CDATA[
+{
+  "title": "Guide",
+  "description": "How the check works, and what it cannot see.",
+  "visualizations": {
+    "viz_01": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/edge_pipeline_impact_check_for_splunk/tabs/overview_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/edge_pipeline_impact_check_for_splunk/overview",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_02": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/edge_pipeline_impact_check_for_splunk/tabs/unused_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/edge_pipeline_impact_check_for_splunk/unused",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_03": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/edge_pipeline_impact_check_for_splunk/tabs/watch_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/edge_pipeline_impact_check_for_splunk/watch",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_04": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/edge_pipeline_impact_check_for_splunk/tabs/guide_on.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/edge_pipeline_impact_check_for_splunk/guide",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_05": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_06": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/edge_pipeline_impact_check_for_splunk/icons/app_book.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_07": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "## Guide\nHow the check works, and what it cannot see.",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "default"
+      }
+    },
+    "viz_08": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_09": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/edge_pipeline_impact_check_for_splunk/docs/dataflow.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_10": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_11": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "### Use it\n1. In **Fields nobody reads**, find what costs volume for nothing.\n2. Write your pipeline.\n3. In **Check a change**, paste its SPL2 and submit.\n4. Fix what is red, then apply the pipeline.\n5. Keep the check in **Saved checks**: the alert tells you when a new search needs a removed field.",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "default"
+      }
+    },
+    "viz_12": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_13": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "### What it reads\nSaved searches, detections of Enterprise Security, dashboards, data models, macros, and the field rules of the source type (aliases, calculated fields, lookups, extractions).\n\nIt follows the chain: if you remove **srcip**, it also finds searches that read **src**, made from it.",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "default"
+      }
+    },
+    "viz_14": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_15": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "### The verdicts\n- **Breaks**: the object names this source type, and reads the field.\n- **May break**: it does not name a source type, or goes through a data model, or has a fallback such as coalesce.\n- **Safe**: nobody was found.\n\nThe command understands fields, where, rename, eval with replace or json_delete. It says when a part was not analysed.",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "default"
+      }
+    },
+    "viz_16": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_17": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "### What it cannot see\n- Ad hoc searches, and objects that your role cannot read. Run it as an administrator.\n- Field rules set by **source::** or **host::**.\n- Searches on another search head.\n\nThe command only reads: `| makeresults | eval sourcetype=\"x\", fields=\"a,b\" | edgeimpact`",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "default"
+      }
+    }
+  },
+  "dataSources": {},
+  "inputs": {},
+  "defaults": {
+    "tokens": {
+      "default": {}
+    }
+  },
+  "layout": {
+    "type": "absolute",
+    "options": {
+      "width": 1440,
+      "height": 1122,
+      "display": "auto",
+      "backgroundColor": "#0E1014",
+      "showTitleAndDescription": false
+    },
+    "structure": [
+      {
+        "item": "viz_01",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 14,
+          "w": 175,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_02",
+        "type": "block",
+        "position": {
+          "x": 203,
+          "y": 14,
+          "w": 215,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_03",
+        "type": "block",
+        "position": {
+          "x": 426,
+          "y": 14,
+          "w": 159,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_04",
+        "type": "block",
+        "position": {
+          "x": 593,
+          "y": 14,
+          "w": 102,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_05",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 66,
+          "w": 1400,
+          "h": 84
+        }
+      },
+      {
+        "item": "viz_06",
+        "type": "block",
+        "position": {
+          "x": 36,
+          "y": 80,
+          "w": 56,
+          "h": 56
+        }
+      },
+      {
+        "item": "viz_07",
+        "type": "block",
+        "position": {
+          "x": 104,
+          "y": 72,
+          "w": 1290,
+          "h": 74
+        }
+      },
+      {
+        "item": "viz_08",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 166,
+          "w": 1400,
+          "h": 470
+        }
+      },
+      {
+        "item": "viz_09",
+        "type": "block",
+        "position": {
+          "x": 36,
+          "y": 178,
+          "w": 1368,
+          "h": 446
+        }
+      },
+      {
+        "item": "viz_10",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 650,
+          "w": 695,
+          "h": 214
+        }
+      },
+      {
+        "item": "viz_11",
+        "type": "block",
+        "position": {
+          "x": 36,
+          "y": 656,
+          "w": 665,
+          "h": 204
+        }
+      },
+      {
+        "item": "viz_12",
+        "type": "block",
+        "position": {
+          "x": 725,
+          "y": 650,
+          "w": 695,
+          "h": 214
+        }
+      },
+      {
+        "item": "viz_13",
+        "type": "block",
+        "position": {
+          "x": 741,
+          "y": 656,
+          "w": 665,
+          "h": 204
+        }
+      },
+      {
+        "item": "viz_14",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 876,
+          "w": 695,
+          "h": 214
+        }
+      },
+      {
+        "item": "viz_15",
+        "type": "block",
+        "position": {
+          "x": 36,
+          "y": 882,
+          "w": 665,
+          "h": 204
+        }
+      },
+      {
+        "item": "viz_16",
+        "type": "block",
+        "position": {
+          "x": 725,
+          "y": 876,
+          "w": 695,
+          "h": 214
+        }
+      },
+      {
+        "item": "viz_17",
+        "type": "block",
+        "position": {
+          "x": 741,
+          "y": 882,
+          "w": 665,
+          "h": 204
+        }
+      }
+    ],
+    "globalInputs": []
+  }
+}
+    ]]></definition>
+    <meta type="hiddenElements"><![CDATA[
+{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}
+    ]]></meta>
+</dashboard>

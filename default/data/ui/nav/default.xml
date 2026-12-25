@@ -1,0 +1,9 @@
+<nav search_view="search" color="#0EA5E9">
+    <view name="overview" default="true" />
+    <view name="unused" />
+    <view name="watch" />
+    <view name="guide" />
+    <view name="reports" />
+    <view name="alerts" />
+    <view name="search" />
+</nav>

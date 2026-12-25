@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "2.0.0",
+  "info": {
+    "title": "Edge Pipeline Impact Check for Splunk",
+    "id": {
+      "group": null,
+      "name": "edge_pipeline_impact_check_for_splunk",
+      "version": "1.0.0"
+    },
+    "author": [
+      {
+        "name": "Ali Zemour",
+        "email": "ali.zemour@gmail.com",
+        "company": null
+      }
+    ],
+    "releaseDate": null,
+    "description": "Before you apply an Edge Processor or Ingest Processor pipeline: which detections, dashboards and data models would break, and which fields nobody reads.",
+    "classification": {
+      "intendedAudience": "Security, IT Operations",
+      "categories": [
+        "Security, Fraud & Compliance"
+      ],
+      "developmentStatus": "Production/Stable"
+    },
+    "commonInformationModels": null,
+    "license": {
+      "name": null,
+      "text": null,
+      "uri": null
+    },
+    "privacyPolicy": {
+      "name": null,
+      "text": null,
+      "uri": null
+    },
+    "releaseNotes": {
+      "name": "README",
+      "text": "README.txt",
+      "uri": null
+    }
+  },
+  "dependencies": null,
+  "tasks": null,
+  "inputGroups": null,
+  "incompatibleApps": null,
+  "platformRequirements": null,
+  "supportedDeployments": [
+    "_standalone",
+    "_distributed",
+    "_search_head_clustering"
+  ],
+  "targetWorkloads": [
+    "_search_heads"
+  ]
+}

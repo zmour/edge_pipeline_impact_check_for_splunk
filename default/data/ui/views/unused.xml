@@ -1,0 +1,391 @@
+<dashboard version="2" theme="dark">
+    <label>Fields nobody reads</label>
+    <description>Fields of a source type, their share of the volume, and how many searches, dashboards and data models read them.</description>
+    <definition><![CDATA[
+{
+  "title": "Fields nobody reads",
+  "description": "Fields of a source type, their share of the volume, and how many searches, dashboards and data models read them.",
+  "visualizations": {
+    "viz_01": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/edge_pipeline_impact_check_for_splunk/tabs/overview_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/edge_pipeline_impact_check_for_splunk/overview",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_02": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/edge_pipeline_impact_check_for_splunk/tabs/unused_on.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/edge_pipeline_impact_check_for_splunk/unused",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_03": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/edge_pipeline_impact_check_for_splunk/tabs/watch_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/edge_pipeline_impact_check_for_splunk/watch",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_04": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/edge_pipeline_impact_check_for_splunk/tabs/guide_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/edge_pipeline_impact_check_for_splunk/guide",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_05": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_06": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/edge_pipeline_impact_check_for_splunk/icons/app_drop.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_07": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "## Fields nobody reads\nFields of a source type, their share of the volume, and how many searches, dashboards and data models read them.",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "default"
+      }
+    },
+    "viz_08": {
+      "type": "splunk.pie",
+      "options": {
+        "backgroundColor": "#171A20",
+        "showDonutHole": true,
+        "labelDisplay": "valuesAndPercentage",
+        "seriesColorsByField": {
+          "Nobody": "#0EA5E9",
+          "Maybe read": "#F8BE34",
+          "Read": "#64748B"
+        }
+      },
+      "dataSources": {
+        "primary": "share"
+      },
+      "title": "Share of the volume"
+    },
+    "viz_09": {
+      "type": "splunk.bar",
+      "options": {
+        "backgroundColor": "#171A20",
+        "legendDisplay": "off",
+        "xAxisTitleVisibility": "hide",
+        "yAxisTitleVisibility": "hide",
+        "showYMajorGridLines": true,
+        "seriesColors": [
+          "#0EA5E9"
+        ],
+        "dataValuesDisplay": "all"
+      },
+      "dataSources": {
+        "primary": "top"
+      },
+      "title": "Largest fields that nobody reads (% of the volume)"
+    },
+    "viz_10": {
+      "type": "splunk.table",
+      "options": {
+        "backgroundColor": "#171A20",
+        "tableFormat": {
+          "rowBackgroundColors": "> table | seriesByIndex(0) | pick(rowBg)",
+          "headerBackgroundColor": "#1F242D",
+          "headerColor": "#E6E9EE"
+        },
+        "columnFormat": {
+          "Verdict": {
+            "rowBackgroundColors": "> table | seriesByName(\"Verdict\") | matchValue(bg_verdict)",
+            "rowColors": "> table | seriesByName(\"Verdict\") | matchValue(fg_verdict)"
+          },
+          "Examples": {
+            "width": 420
+          }
+        },
+        "count": 10,
+        "showInternalFields": false,
+        "font": "proportional"
+      },
+      "dataSources": {
+        "primary": "all"
+      },
+      "title": "All fields",
+      "description": "Fields made at search time (aliases, lookups) count too: removing them needs their raw field",
+      "context": {
+        "rowBg": [
+          "#171A20",
+          "#1A1E25"
+        ],
+        "bg_verdict": [
+          {
+            "match": "Nobody",
+            "value": "#2C5E2B"
+          },
+          {
+            "match": "Maybe read",
+            "value": "#7A5F1C"
+          }
+        ],
+        "fg_verdict": [
+          {
+            "match": "Nobody",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Maybe read",
+            "value": "#FFFFFF"
+          }
+        ]
+      }
+    }
+  },
+  "dataSources": {
+    "run": {
+      "type": "ds.search",
+      "name": "run",
+      "options": {
+        "query": "index=* sourcetype=$st|s$\n| head 1000\n| fields - _bkt _cd _indextime _kv _serial _si _sourcetype _subsecond _time _raw punct date_* linecount splunk_server* timestartpos timeendpos index host source sourcetype eventtype tag tag::*\n| foreach *\n    [ eval \"<<FIELD>>\"=len(\"<<FIELD>>\")+len(mvjoin('<<FIELD>>',\",\"))+2 ]\n| stats sum(*) as *\n| transpose 500 column_name=field\n| rename \"row 1\" AS bytes\n| eventstats sum(bytes) as total\n| eval share=round(100*bytes/total,2), sourcetype=$st|s$\n| sort 200 - share\n| edgeimpact mode=usage\n| eval verdict=case(used_by>0,\"Read\",maybe_used_by>0,\"Maybe read\",true(),\"Nobody\")",
+        "queryParameters": {
+          "earliest": "$t$",
+          "latest": "now"
+        }
+      }
+    },
+    "share": {
+      "type": "ds.chain",
+      "name": "share",
+      "options": {
+        "extend": "run",
+        "query": "| stats sum(share) as share by verdict"
+      }
+    },
+    "top": {
+      "type": "ds.chain",
+      "name": "top",
+      "options": {
+        "extend": "run",
+        "query": "| where verdict=\"Nobody\"\n| head 12\n| table field share"
+      }
+    },
+    "all": {
+      "type": "ds.chain",
+      "name": "all",
+      "options": {
+        "extend": "run",
+        "query": "| table field verdict share used_by maybe_used_by examples\n| rename field AS \"Field\", verdict AS \"Verdict\", share AS \"Share of the volume (%)\", used_by AS \"Read by\", maybe_used_by AS \"Maybe read by\", examples AS \"Examples\""
+      }
+    }
+  },
+  "inputs": {
+    "in_st": {
+      "type": "input.text",
+      "title": "Source type",
+      "options": {
+        "token": "st",
+        "defaultValue": "XmlWinEventLog"
+      }
+    },
+    "in_time": {
+      "type": "input.dropdown",
+      "title": "Sample",
+      "options": {
+        "token": "t",
+        "defaultValue": "-60m@m",
+        "items": [
+          {
+            "label": "Last 15 minutes",
+            "value": "-15m@m"
+          },
+          {
+            "label": "Last 60 minutes",
+            "value": "-60m@m"
+          },
+          {
+            "label": "Last 24 hours",
+            "value": "-24h@h"
+          }
+        ]
+      }
+    }
+  },
+  "defaults": {
+    "tokens": {
+      "default": {
+        "st": {
+          "value": "XmlWinEventLog"
+        },
+        "t": {
+          "value": "-60m@m"
+        }
+      }
+    }
+  },
+  "layout": {
+    "type": "absolute",
+    "options": {
+      "width": 1440,
+      "height": 1064,
+      "display": "auto",
+      "backgroundColor": "#0E1014",
+      "showTitleAndDescription": false,
+      "submitButton": true,
+      "submitOnDashboardLoad": true
+    },
+    "structure": [
+      {
+        "item": "viz_01",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 14,
+          "w": 175,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_02",
+        "type": "block",
+        "position": {
+          "x": 203,
+          "y": 14,
+          "w": 215,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_03",
+        "type": "block",
+        "position": {
+          "x": 426,
+          "y": 14,
+          "w": 159,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_04",
+        "type": "block",
+        "position": {
+          "x": 593,
+          "y": 14,
+          "w": 102,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_05",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 66,
+          "w": 1400,
+          "h": 84
+        }
+      },
+      {
+        "item": "viz_06",
+        "type": "block",
+        "position": {
+          "x": 36,
+          "y": 80,
+          "w": 56,
+          "h": 56
+        }
+      },
+      {
+        "item": "viz_07",
+        "type": "block",
+        "position": {
+          "x": 104,
+          "y": 72,
+          "w": 1290,
+          "h": 74
+        }
+      },
+      {
+        "item": "viz_08",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 166,
+          "w": 460,
+          "h": 330
+        }
+      },
+      {
+        "item": "viz_09",
+        "type": "block",
+        "position": {
+          "x": 490,
+          "y": 166,
+          "w": 930,
+          "h": 330
+        }
+      },
+      {
+        "item": "viz_10",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 510,
+          "w": 1400,
+          "h": 520
+        }
+      }
+    ],
+    "globalInputs": [
+      "in_st",
+      "in_time"
+    ]
+  }
+}
+    ]]></definition>
+    <meta type="hiddenElements"><![CDATA[
+{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}
+    ]]></meta>
+</dashboard>
