@@ -38,3 +38,15 @@ Apache-2.0. Bundled libraries keep their own license.
 ## Release notes 1.0.1
 
 - Fixed: the bundled Python libraries now work with both Python 3.9 and Python 3.13. Version 1.0.0 failed to start on Python 3.9.
+
+## Screenshots
+
+The values are samples.
+
+![Overview](.github/screenshots/1_overview.png)
+
+![Unused](.github/screenshots/2_unused.png)
+
+![Watch](.github/screenshots/3_watch.png)
+
+![Guide](.github/screenshots/4_guide.png)
